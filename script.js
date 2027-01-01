@@ -110,20 +110,69 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   /* =========================
+     LIGHTBOX
+  ========================= */
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  const openLightbox = (src, caption) => {
+    if (!lightbox || !lightboxImg || !lightboxCaption) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = caption || 'Event photo';
+    lightboxCaption.textContent = caption || '';
+    lightbox.classList.add('active');
+    document.body.classList.add('lightbox-open');
+  };
+
+  const closeLightbox = () => {
+    if (!lightbox) return;
+    lightbox.classList.remove('active');
+    document.body.classList.remove('lightbox-open');
+  };
+
+  if (lightbox && lightboxClose) {
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && lightbox.classList.contains('active')) {
+        closeLightbox();
+      }
+    });
+  }
+
+
+  /* =========================
      MY JOURNEY INTERACTIVE TIMELINE
-     (Edit events and summaries here)
+     (To add more events, append objects to `events`)
   ========================= */
 
   const journeyData = {
     '2026': {
-      meta: 'Ready for your 2026 milestones',
+      meta: '1 Milestone',
       events: [
         {
-          title: 'Add your 2026 event title here',
-          detail: 'Share your events and photos and I will update this card right away.'
+          title: 'Winner in PALS Tinkathon',
+          badge: 'DCE Chennai',
+          descriptionHtml:
+            'In the PALS Tinkathon at DCE Chennai, collaborating with a team of five members to develop an innovative solution for the problem statement <strong>&ldquo;Early Warning System for Machine Vibration.&rdquo;</strong> The event provided an opportunity to apply engineering knowledge, explore real-world problem-solving approaches, and strengthen teamwork, creativity, and technical thinking.',
+          images: [
+            {
+              src: 'IMG-20261001-WA0012.jpg',
+              caption: 'Winning team holding certificates at PALS Tinkathon, DCE Chennai'
+            },
+            {
+              src: 'pals-tinkathon-2026-chennai-i-cluster-7.jpg',
+              caption: 'PALS Tinkathon 2026 participants at DCE Chennai Administrative Block'
+            }
+          ]
         }
       ],
-      summary: 'A year focused on hands-on ECE builds, embedded systems, and sharing progress with the developer community.'
+      summary: 'Turning classroom engineering fundamentals into real-world team solutions.'
     },
     '2025': {
       meta: 'Coming Soon',
@@ -153,18 +202,17 @@ document.addEventListener('DOMContentLoaded', () => {
       panelYear.textContent = year;
       panelMeta.textContent = data.meta;
       panelSummary.textContent = data.summary;
-
       eventList.innerHTML = '';
 
       if (data.events.length === 0) {
         const emptyItem = document.createElement('li');
         emptyItem.className = 'journey-event-item';
         emptyItem.innerHTML = `
-          <span class="journey-event-dot"></span>
-          <div class="journey-event-body">
-            <strong>No events added yet</strong>
-            <span>This year is intentionally left empty for now.</span>
+          <div class="journey-event-top">
+            <span class="journey-event-dot"></span>
+            <span class="journey-event-title">No events added yet</span>
           </div>
+          <p class="journey-event-desc">This year is intentionally left empty for now.</p>
         `;
         eventList.appendChild(emptyItem);
       } else {
@@ -172,28 +220,61 @@ document.addEventListener('DOMContentLoaded', () => {
           const li = document.createElement('li');
           li.className = 'journey-event-item';
 
+          const top = document.createElement('div');
+          top.className = 'journey-event-top';
+
           const dot = document.createElement('span');
           dot.className = 'journey-event-dot';
 
-          const body = document.createElement('div');
-          body.className = 'journey-event-body';
-
-          const title = document.createElement('strong');
+          const title = document.createElement('span');
+          title.className = 'journey-event-title';
           title.textContent = ev.title;
 
-          const detail = document.createElement('span');
-          detail.textContent = ev.detail;
+          top.appendChild(dot);
+          top.appendChild(title);
 
-          body.appendChild(title);
-          body.appendChild(detail);
-          li.appendChild(dot);
-          li.appendChild(body);
+          if (ev.badge) {
+            const badge = document.createElement('span');
+            badge.className = 'journey-event-badge';
+            badge.textContent = ev.badge;
+            top.appendChild(badge);
+          }
+
+          const desc = document.createElement('p');
+          desc.className = 'journey-event-desc';
+          desc.innerHTML = ev.descriptionHtml || '';
+
+          li.appendChild(top);
+          li.appendChild(desc);
+
+          if (Array.isArray(ev.images) && ev.images.length > 0) {
+            const gallery = document.createElement('div');
+            gallery.className = 'journey-event-gallery';
+
+            ev.images.forEach(photo => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'journey-event-thumb';
+              btn.setAttribute('aria-label', `View photo: ${photo.caption}`);
+
+              const img = document.createElement('img');
+              img.src = photo.src;
+              img.alt = photo.caption;
+
+              btn.appendChild(img);
+              btn.addEventListener('click', () => openLightbox(photo.src, photo.caption));
+              gallery.appendChild(btn);
+            });
+
+            li.appendChild(gallery);
+          }
+
           eventList.appendChild(li);
         });
       }
 
       panel.classList.remove('is-updating');
-    }, 110);
+    }, 100);
   };
 
   if (journeyItems.length > 0 && panel) {
