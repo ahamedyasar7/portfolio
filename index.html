@@ -3,60 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yasar | Electronics Engineer & Innovator </title>
-  
-  <!-- Fonts & Icons -->
+  <meta name="description" content="Portfolio of Ahamed Yasar T — Electronics & Communication Engineering student passionate about embedded systems, IoT, and AI-powered projects." />
+  <title>Yasar | Electronics Engineer &amp; Innovator</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  
-  <!-- Custom Stylesheet -->
+
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
 
-  <!-- Floating Navigation Bar -->
-  <nav class="navbar">
-    <div class="nav-brand">AHAMED YASAR T<span>.</span></div>
-    <div class="nav-links">
-      <a href="#home">HOME</a>
-      <a href="#projects">PROJECTS</a>
-      <a href="#skills">SKILLS</a>
-      <a href="#contact">CONTACT</a>
-    </div>
-    <a href="resume.pdf" download class="nav-resume-btn">Resume</a>
-  </nav>
+<nav class="navbar">
+  <div class="nav-brand">AHAMED YASAR T<span>.</span></div>
 
-  <!-- Hero Section -->
+  <div class="nav-links">
+    <a href="#home">HOME</a>
+    <a href="#skills">SKILLS</a>
+    <a href="#journey">JOURNEY</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+
+  <a href="resume.jpg" download class="nav-resume-btn">Resume</a>
+</nav>
+
+
+<!-- VIDEO BACKGROUND WRAPPER (COVERS EVERYTHING ABOVE SKILLS) -->
+<div class="hero-video-wrapper">
+
+  <div class="hero-video-bg" aria-hidden="true">
+    <video id="heroBgVideo" autoplay muted loop playsinline preload="auto">
+      <source src="bagroundVideo.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-video-overlay"></div>
+  </div>
+
   <section id="home" class="hero-section">
     <div class="hero-container">
-      
-      <!-- Left Hero Content -->
+
       <div class="hero-text">
         <h1 class="hero-title">
           HI, I'M <br />
           <span class="gradient-text">AHAMED YASAR T</span>
         </h1>
+
         <p class="hero-description">
-          Electronics & Communication Engineering Student passionate about building projects, solving real world problems, and sharing my journey with developers.
+          Electronics &amp; Communication Engineering Student passionate about
+          building projects, solving real world problems, and sharing my
+          journey with developers.
         </p>
 
-        <!-- Social Pills -->
         <div class="social-pills">
-          <a href="https://github.com/yasar-IoT" target="_blank" class="github-pill">
+          <a href="https://github.com/ahamedyasar7/" target="_blank" rel="noopener noreferrer" class="github-pill">
             GitHub <i class="fab fa-github"></i>
           </a>
-          <a href="https://www.linkedin.com/in/ahamed-yasar-t-3b5780394?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="square-pill" aria-label="LinkedIn">
+
+          <a href="https://www.linkedin.com/in/ahamed-yasar-t-3b5780394"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="LinkedIn"
+             class="square-pill">
             <i class="fab fa-linkedin-in"></i>
-          </a>
-          <a href="https://youtube.com" target="_blank" class="square-pill" aria-label="YouTube">
-            <i class="fab fa-youtube"></i>
           </a>
         </div>
       </div>
 
-      <!-- Right Profile Photo Card -->
       <div class="hero-image-card">
         <img src="profile.jpg" alt="Yasar Profile" />
       </div>
@@ -64,108 +78,150 @@
     </div>
   </section>
 
-  <!-- Stats / Metrics Section -->
+
   <section class="stats-section">
     <div class="stats-container">
-      
+
       <div class="stat-card">
         <i class="fab fa-linkedin stat-icon"></i>
-        <div class="stat-number" data-target="9000">0</div>
+        <div class="stat-number" data-target="150">0</div>
         <div class="stat-label">NETWORK</div>
       </div>
 
-      
     </div>
   </section>
 
-  <!-- Projects Section -->
-  <section id="projects" class="section">
-    <h2 class="section-heading">TOP PROJECTS</h2>
-    <div class="heading-line"></div>
+</div>
 
-    <div class="projects-grid">
-      
-      <!-- Project Card 1 -->
-      <div class="project-card">
-        <div class="project-category">
-          <span>HARDWARE // AGRICULTURE</span>
-          <span class="status-dot"></span>
-        </div>
-        <h3 class="project-title">Smart Agriculture Using IoT</h3>
-        <p class="project-desc">
-          IoT-based smart agriculture monitors soil, weather, and rain prediction, enabling efficient irrigation, better yields, reduced costs, and sustainable farming..
-        </p>
-        <div class="project-tags">
-          <span class="tag">ESP32</span>
-          <span class="tag">Firebase</span>
-        </div>
-        <a href="#" class="explore-btn">EXPLORE &rarr;</a>
-      </div>
 
-      <!-- Project Card 2 -->
-      <div class="project-card">
-        <div class="project-category">
-          <span>AI // MOTION TRACKING</span>
-          <span class="status-dot purple-dot"></span>
-        </div>
-        <h3 class="project-title">Spotify With Motion Control</h3>
-        <p class="project-desc">
-          Gesture-controlled music player enables users to play, pause, skip, and adjust volume using intuitive hand gestures.
-        </p>
-        <div class="project-tags">
-          <span class="tag">Motion Tracking</span>
-          <span class="tag">AI</span>
-        </div>
-        <a href="#" class="explore-btn">EXPLORE &rarr;</a>
-      </div>
+<section id="skills" class="section">
 
-    </div>
-  </section>
+  <h2 class="section-heading">SKILLS</h2>
+  <div class="heading-line"></div>
 
-  <!-- Skills Section -->
-  <section id="skills" class="section">
-    <h2 class="section-heading">SKILLS</h2>
-    <div class="heading-line"></div>
-
-    <div class="skills-grid">
-      <div class="skill-tag">JavaScript</div>
-      <div class="skill-tag">React.js</div>
-      <div class="skill-tag">HTML5 & CSS3</div>
-      <div class="skill-tag">Node.js</div>
-      <div class="skill-tag">Python</div>
-      <div class="skill-tag">Git & GitHub</div>
-      <div class="skill-tag">UI/UX Designing</div>
-      <div class="skill-tag">C Programming</div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="section contact-section">
-    <h2 class="connect-title">LET'S CONNECT</h2>
-    
-    <div class="connect-card">
-      <p class="connect-sub">
-        Open for <strong>Internships, Collaborations</strong>, and building high-impact tech solutions.
-      </p>
-
-      <a href="mailto:ahamedyasar01@email.com" class="email-display">ahamedyasar01@email.com</a>
-
-      <div class="connect-buttons">
-        <a href="https://linkedin.com" target="_blank" class="connect-btn">
-          <i class="fab fa-linkedin"></i> LINKEDIN
-        </a>
-        <a href="https://github.com" target="_blank" class="connect-btn">
-          <i class="fab fa-github"></i> GITHUB
-        </a>
-<a href="https://wa.me/+916383521484" target="_blank" class="connect-btn">
-          <i class="fab fa-whatsapp"></i> WHATSAPP
-        </a>
-      </div>
-    </div>
+  <div class="skills-grid">
+    <div class="skill-tag">C Programming</div>
+    <div class="skill-tag">Python</div>
+    <div class="skill-tag">Arduino IDE</div>
+    <div class="skill-tag">IoT</div>
+    <div class="skill-tag">PCB Designing (Basics)</div>
+    <div class="skill-tag">VLSI (Learning)</div>
+    <div class="skill-tag">Git &amp; GitHub</div>
   </div>
-  </section>
 
-  <!-- Interactive JavaScript File -->
-  <script src="script.js"></script>
+</section>
+
+
+<!-- MY JOURNEY SECTION (NEWEST FIRST) -->
+<section id="journey" class="section journey-section">
+
+  <h2 class="section-heading">MY JOURNEY</h2>
+  <div class="heading-line"></div>
+  <p class="journey-hint">Hover or tap a year or its photos to explore milestones</p>
+
+  <div class="journey-timeline">
+
+    <!-- 2026 MILESTONE CLUSTER (NEWEST FIRST) -->
+    <button type="button" class="journey-item pos-top" data-year="2026" aria-controls="journeyPanel">
+      <div class="journey-stack">
+        <!-- Swap these placeholder divs with <img src="your-image.jpg" alt="..." /> -->
+        <div class="journey-photo photo-back-left photo-placeholder">
+          <i class="fas fa-image"></i>
+          <span>Photo 1</span>
+        </div>
+        <div class="journey-photo photo-back-right photo-placeholder">
+          <i class="fas fa-image"></i>
+          <span>Photo 2</span>
+        </div>
+        <div class="journey-photo photo-front photo-placeholder">
+          <i class="fas fa-camera"></i>
+          <span>2026 Cover</span>
+        </div>
+      </div>
+
+      <div class="journey-year-row">
+        <span class="journey-year">2026</span>
+        <span class="journey-underline"></span>
+      </div>
+    </button>
+
+    <!-- 2025 MILESTONE CLUSTER (EMPTY FOR NOW) -->
+    <button type="button" class="journey-item pos-bottom" data-year="2025" aria-controls="journeyPanel">
+      <div class="journey-stack">
+        <div class="journey-photo photo-back-left photo-empty"></div>
+        <div class="journey-photo photo-front photo-empty">
+          <i class="far fa-clock"></i>
+          <span>Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="journey-year-row">
+        <span class="journey-year">2025</span>
+        <span class="journey-underline"></span>
+      </div>
+    </button>
+
+  </div>
+
+  <!-- DYNAMIC EVENT DETAIL PANEL -->
+  <div id="journeyPanel" class="journey-panel" aria-live="polite">
+    <div class="journey-panel-header">
+      <span id="journeyPanelYear" class="journey-panel-year">2026</span>
+      <span id="journeyPanelMeta" class="journey-panel-meta">Hover a year above</span>
+    </div>
+    <ul id="journeyEventList" class="journey-event-list"></ul>
+    <p id="journeyPanelSummary" class="journey-panel-summary"></p>
+  </div>
+
+</section>
+
+
+<section id="contact" class="section contact-section">
+
+  <h2 class="connect-title">LET'S CONNECT</h2>
+
+  <div class="connect-card">
+
+    <p class="connect-sub">
+      Open for <strong>Internships, Collaborations</strong>,
+      and building high-impact tech solutions.
+    </p>
+
+    <a href="mailto:ahamedyasar01@gmail.com" class="email-display">
+      ahamedyasar01@gmail.com
+    </a>
+
+    <div class="connect-buttons">
+
+      <a href="https://www.linkedin.com/in/ahamed-yasar-t-3b5780394"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="connect-btn">
+        <i class="fab fa-linkedin"></i> LINKEDIN
+      </a>
+
+      <a href="https://github.com/ahamedyasar7/"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="connect-btn">
+        <i class="fab fa-github"></i> GITHUB
+      </a>
+
+      <a href="https://wa.me/916383521484"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="connect-btn">
+        <i class="fab fa-whatsapp"></i> WHATSAPP
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<script src="script.js"></script>
+
 </body>
 </html>
