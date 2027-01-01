@@ -124,18 +124,11 @@
     <!-- 2026 MILESTONE CLUSTER (NEWEST FIRST) -->
     <button type="button" class="journey-item pos-top" data-year="2026" aria-controls="journeyPanel">
       <div class="journey-stack">
-        <!-- Swap these placeholder divs with <img src="your-image.jpg" alt="..." /> -->
-        <div class="journey-photo photo-back-left photo-placeholder">
-          <i class="fas fa-image"></i>
-          <span>Photo 1</span>
+        <div class="journey-photo photo-back-left">
+          <img src="pals-tinkathon-2026-chennai-i-cluster-7.jpg" alt="PALS Tinkathon 2026 group photo at DCE Chennai" />
         </div>
-        <div class="journey-photo photo-back-right photo-placeholder">
-          <i class="fas fa-image"></i>
-          <span>Photo 2</span>
-        </div>
-        <div class="journey-photo photo-front photo-placeholder">
-          <i class="fas fa-camera"></i>
-          <span>2026 Cover</span>
+        <div class="journey-photo photo-front">
+          <img src="IMG-20261001-WA0012.jpg" alt="Team winning PALS Tinkathon at DCE Chennai" />
         </div>
       </div>
 
@@ -167,7 +160,7 @@
   <div id="journeyPanel" class="journey-panel" aria-live="polite">
     <div class="journey-panel-header">
       <span id="journeyPanelYear" class="journey-panel-year">2026</span>
-      <span id="journeyPanelMeta" class="journey-panel-meta">Hover a year above</span>
+      <span id="journeyPanelMeta" class="journey-panel-meta">1 Milestone</span>
     </div>
     <ul id="journeyEventList" class="journey-event-list"></ul>
     <p id="journeyPanelSummary" class="journey-panel-summary"></p>
@@ -219,6 +212,16 @@
   </div>
 
 </section>
+
+
+<!-- LIGHTBOX FOR VIEWING EVENT PHOTOS FULLSCREEN -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Event photo preview">
+  <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close photo">
+    <i class="fas fa-times"></i>
+  </button>
+  <img id="lightboxImg" src="" alt="" />
+  <p id="lightboxCaption" class="lightbox-caption"></p>
+</div>
 
 
 <script src="script.js"></script>
