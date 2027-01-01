@@ -163,11 +163,11 @@ document.addEventListener('DOMContentLoaded', () => {
           images: [
             {
               src: 'pals1.jpg',
-              caption: 'Winning team holding certificates at PALS Tinkathon, DCE Chennai'
-            },
+              caption: 'PALS Tinkathon 2026 participants at DCE Chennai Administrative Block'
             {
               src: 'pals2.jpg',
-              caption: 'PALS Tinkathon 2026 participants at DCE Chennai Administrative Block'
+              caption: 'Our Team holding certificates at PALS Tinkathon, DCE Chennai'
+            },
             }
           ]
         }
