@@ -147,13 +147,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   /* =========================
-     MY JOURNEY INTERACTIVE TIMELINE
-     (To add more events, append objects to `events`)
+     MY JOURNEY DATA
+     To add a new event: copy the commented template inside `events: [ ... ]`
+     The milestone count updates automatically!
   ========================= */
 
   const journeyData = {
     '2026': {
-      meta: '1 Milestone',
       events: [
         {
           title: 'Winner in PALS Tinkathon',
@@ -162,24 +162,41 @@ document.addEventListener('DOMContentLoaded', () => {
             'In the PALS Tinkathon at DCE Chennai, collaborating with a team of five members to develop an innovative solution for the problem statement <strong>&ldquo;Early Warning System for Machine Vibration.&rdquo;</strong> The event provided an opportunity to apply engineering knowledge, explore real-world problem-solving approaches, and strengthen teamwork, creativity, and technical thinking.',
           images: [
             {
-              src: 'IMG-20261001-WA0012.jpg',
+              src: 'pals1.jpg',
               caption: 'Winning team holding certificates at PALS Tinkathon, DCE Chennai'
             },
             {
-              src: 'pals-tinkathon-2026-chennai-i-cluster-7.jpg',
+              src: 'pals2.jpg',
               caption: 'PALS Tinkathon 2026 participants at DCE Chennai Administrative Block'
             }
           ]
         }
+
+        /*
+        // --- COPY THIS TEMPLATE TO ADD MORE 2026 EVENTS ---
+        ,{
+          title: 'Your Next Event Title',
+          badge: 'Event Venue / Tag',
+          descriptionHtml: 'Write a short description of what you built or learned.',
+          images: [
+            { src: 'event-photo-1.jpg', caption: 'Photo caption here' }
+          ]
+        }
+        */
       ],
       summary: 'Turning classroom engineering fundamentals into real-world team solutions.'
     },
+
     '2025': {
-      meta: 'Coming Soon',
       events: [],
       summary: '2025 milestones will be added soon.'
     }
   };
+
+
+  /* =========================
+     MY JOURNEY RENDERER
+  ========================= */
 
   const journeyItems = document.querySelectorAll('.journey-item');
   const panel = document.getElementById('journeyPanel');
@@ -187,6 +204,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const panelMeta = document.getElementById('journeyPanelMeta');
   const eventList = document.getElementById('journeyEventList');
   const panelSummary = document.getElementById('journeyPanelSummary');
+
+  const getMilestoneLabel = (count) => {
+    if (count === 0) return 'Coming Soon';
+    return count === 1 ? '1 Milestone' : `${count} Milestones`;
+  };
 
   const renderJourneyYear = (year) => {
     const data = journeyData[year];
@@ -200,8 +222,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.setTimeout(() => {
       panelYear.textContent = year;
-      panelMeta.textContent = data.meta;
-      panelSummary.textContent = data.summary;
+      panelMeta.textContent = data.meta || getMilestoneLabel(data.events.length);
+      panelSummary.textContent = data.summary || '';
       eventList.innerHTML = '';
 
       if (data.events.length === 0) {
